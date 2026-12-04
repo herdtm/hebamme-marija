@@ -304,3 +304,21 @@ section{padding:clamp(4.5rem,9vw,7.5rem) 0}
   .hero-facts{gap:.6rem}
   .contact-list a{overflow-wrap:anywhere}
 }
+
+/* Mobil: Werdegang einspaltig als Zeitleiste, kein horizontaler Überlauf */
+@media (max-width:700px){
+  .timeline{grid-template-columns:minmax(0,1fr);gap:0;position:relative;padding-left:1.4rem}
+  .timeline::before{content:"";position:absolute;left:.45rem;top:.6rem;bottom:.6rem;width:2px;background:var(--line)}
+  .timeline li{background:none;border:0;border-radius:0;padding:0 0 1.1rem;position:relative}
+  .timeline li::before{content:"";position:absolute;left:-1.22rem;top:.35rem;width:12px;height:12px;border-radius:50%;background:var(--cream);border:2px solid var(--coral)}
+  .timeline time{margin-bottom:.3rem}
+  .timeline p{font-size:.98rem}
+  .timeline li.now{background:none;color:var(--ink)}
+  .timeline li.now::before{background:var(--sage-dark);border-color:var(--sage-dark)}
+  .timeline li.now time{background:var(--sage-dark);color:#fff}
+  .timeline li.now p{font-weight:600}
+  .services,.billing,.reach,.footer-grid{grid-template-columns:minmax(0,1fr)}
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  p,li,h1,h2,h3{overflow-wrap:break-word}
+  h1,h2,h3{hyphens:auto;-webkit-hyphens:auto}
+}
