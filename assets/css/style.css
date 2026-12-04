@@ -29,7 +29,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:1.0625rem;line-height:1.65;-webkit-font-smoothing:antialiased}
-img,video{max-width:100%;display:block}
+img,video{max-width:100%;height:auto;display:block}
 a{color:var(--coral-dark);text-underline-offset:3px}
 a:hover{color:var(--coral)}
 h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.12;letter-spacing:-.01em;margin:0 0 .5em;font-variation-settings:"SOFT" 100}
@@ -269,14 +269,38 @@ section{padding:clamp(4.5rem,9vw,7.5rem) 0}
 @media (max-width:700px){
   .call-fab{opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .3s,transform .3s}
   .show-fab .call-fab{opacity:1;transform:none;pointer-events:auto}
-  .about-media{max-width:340px}
-  .about-media img{aspect-ratio:1/1.1}
   .timeline{grid-template-columns:1fr 1fr;gap:.6rem}
   .timeline li{padding:.9rem 1rem;border-radius:16px}
   .timeline time{font-size:.75rem;padding:.15rem .55rem}
   .timeline p{font-size:.9rem}
   .fact{padding:.9rem 1.1rem}
   .fact-icon{width:40px;height:40px}
-  .hero-content{padding:1.5rem 1.4rem 4.5rem}
   .hero .eyebrow{font-size:.72rem}
+}
+
+/* Mobil: Video in voller Breite (16:10), damit Mutter und Marija zu sehen sind; Text darunter */
+@media (max-width:700px){
+  .hero{padding-top:.75rem}
+  .hero-card{display:block;min-height:0;background:#3a2e28;border-radius:28px}
+  .hero-card::after{display:none}
+  .hero-video{position:relative;inset:auto;z-index:auto;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:45% center}
+  .hero-content{padding:1.5rem 1.4rem 1.75rem}
+  .hero h1{font-size:2.15rem}
+  .hero p{font-size:1.02rem}
+  .hero-actions{margin-top:1.25rem}
+  .hero-actions .btn{width:100%;justify-content:center}
+  .video-toggle{top:.75rem;right:.75rem;bottom:auto;width:40px;height:40px}
+  .about-media::before{display:none}
+  .about-media{max-width:none}
+  .about-media img{aspect-ratio:4/3;border-radius:var(--radius-lg);object-position:center 35%}
+  .about-media .badge{position:static;margin:-2.2rem auto 0 1rem;position:relative;max-width:220px;padding:.8rem 1.1rem}
+  .about-media .badge strong{font-size:1.7rem}
+}
+@media (max-width:700px){
+  .call-fab{width:56px;height:56px;padding:0;justify-content:center;font-size:0;gap:0;right:.9rem;bottom:.9rem}
+  .call-fab svg{width:24px;height:24px}
+  .site-footer{padding-bottom:5.5rem}
+  .service-img{aspect-ratio:16/9}
+  .hero-facts{gap:.6rem}
+  .contact-list a{overflow-wrap:anywhere}
 }
